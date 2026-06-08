@@ -1,0 +1,620 @@
+/* ===== Base ===== */
+:root {
+  --white: #ffffff;
+  --pale-blue: #eef3fb;
+  --black: #15171c;
+  --ink: #15171c;
+  --gray: #6b7280;
+  --line: #e3e7ee;
+  --blue: #2f6fed;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+section {
+  padding: 7rem 1.5rem;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  margin-bottom: 3rem;
+}
+
+.lead-text {
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--gray);
+  max-width: 640px;
+  margin: 0 auto 2rem;
+}
+
+.emphasis-text {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1.8;
+}
+
+.conclusion-text {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2.6rem;
+}
+
+/* ===== フェードイン ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Hero ===== */
+.hero {
+  max-width: none;
+  background: var(--pale-blue);
+  text-align: center;
+  padding: 8rem 1.5rem 6rem;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--gray);
+  margin-bottom: 1.6rem;
+}
+
+.hero-copy {
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 1.8rem;
+}
+
+.hero-sub {
+  font-size: 0.92rem;
+  color: var(--gray);
+  margin-bottom: 4rem;
+}
+
+/* ===== 事業マップ（共通フローパーツ） ===== */
+.map-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.map-flow-compact {
+  margin-top: 3rem;
+}
+
+.map-node {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+}
+
+.map-node.is-core {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.map-node.is-goal {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+.map-arrow {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+/* ===== なぜ今なのか ===== */
+.why-now {
+  max-width: none;
+  text-align: center;
+}
+
+.why-now > * {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== カードグリッド（共通） ===== */
+.card-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.card-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.info-card {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem 1rem;
+}
+
+.info-card.is-highlight {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.card-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card-arrow {
+  color: var(--gray);
+  margin: 0.6rem 0;
+}
+
+.info-card.is-highlight .card-arrow {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.card-desc {
+  font-size: 0.86rem;
+  color: var(--gray);
+}
+
+.info-card.is-highlight .card-desc {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ===== AiMii事業フロー（最重要） ===== */
+.business-flow {
+  background: var(--pale-blue);
+  max-width: none;
+}
+
+.business-flow > * {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.flow-phases {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flow-phase {
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.phase-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  margin-bottom: 1.4rem;
+}
+
+.phase-tag.is-entry {
+  background: var(--pale-blue);
+  color: var(--blue);
+}
+
+.phase-tag.is-core {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.phase-tag.is-exit {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.flow-steps {
+  list-style: none;
+}
+
+.flow-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.flow-steps li:first-child {
+  border-top: none;
+}
+
+.step-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.05em;
+  min-width: 2em;
+}
+
+.step-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.step-desc {
+  font-size: 0.84rem;
+  color: var(--gray);
+}
+
+.phase-arrow {
+  color: var(--gray);
+  font-size: 0.95rem;
+}
+
+/* ===== 業界別モデル ===== */
+.industry-model {
+  max-width: none;
+}
+
+.industry-model > * {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.industry-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.tab-btn {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--gray);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn.is-active {
+  color: var(--ink);
+  border-bottom: 2px solid var(--blue);
+  font-weight: 600;
+}
+
+.industry-panel {
+  background: var(--pale-blue);
+  border-radius: 16px;
+  padding: 2.6rem 2.2rem;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.industry-panel.is-fading {
+  opacity: 0;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 2.6rem;
+}
+
+.panel-block .panel-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.6rem;
+}
+
+.panel-block p {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ===== 卒業生コミュニティ ===== */
+.community {
+  background: var(--black);
+  color: var(--white);
+  max-width: none;
+  text-align: center;
+  padding: 8rem 1.5rem;
+}
+
+.community-headline {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 1.6rem;
+}
+
+.community-lead {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 3rem;
+}
+
+/* ===== ピルリスト（共通） ===== */
+.pill-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.pill-list li {
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  color: var(--ink);
+}
+
+.community .pill-list li {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+/* ===== 収益モデル ===== */
+.revenue-points {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.revenue-points-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 1.2rem;
+}
+
+.revenue-points ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  counter-reset: revenue;
+}
+
+.revenue-points li {
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.6rem 1.3rem;
+  color: var(--ink);
+}
+
+/* ===== 法人AI研修との関係 ===== */
+.relation {
+  background: var(--pale-blue);
+  max-width: none;
+}
+
+.relation > * {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.relation-compare {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.relation-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.relation-card.is-highlight {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.relation-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+.relation-card ul {
+  list-style: none;
+}
+
+.relation-card li {
+  font-size: 0.86rem;
+  color: var(--gray);
+  padding: 0.4rem 0;
+}
+
+.relation-card.is-highlight li {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ===== 将来構想 ===== */
+.future {
+  text-align: center;
+}
+
+.future .pill-list {
+  margin-bottom: 3rem;
+}
+
+/* ===== 最終まとめ ===== */
+.summary {
+  text-align: center;
+  background: var(--pale-blue);
+  max-width: none;
+  padding-bottom: 9rem;
+}
+
+.summary > * {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.summary-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 4rem;
+}
+
+.summary-block {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.4rem 2.4rem;
+  min-width: 240px;
+}
+
+.summary-block.is-core {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.summary-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.4rem;
+}
+
+.summary-block.is-core .summary-label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.summary-block p {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.summary-arrow {
+  color: var(--gray);
+}
+
+.summary-statement {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.8;
+  margin-bottom: 2.6rem;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 1rem 2.6rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.cta-btn:hover {
+  opacity: 0.85;
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  font-size: 0.78rem;
+  color: var(--gray);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  section {
+    padding: 5rem 1.5rem;
+  }
+
+  .card-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .relation-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .map-flow {
+    max-width: 100%;
+  }
+}
